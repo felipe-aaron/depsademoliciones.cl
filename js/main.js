@@ -48,7 +48,7 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
 
     document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
@@ -110,6 +110,9 @@
       else if (params.get('error') === '1') showMsg('No pudimos enviar el correo. Intenta por WhatsApp o llámanos.', false);
     }
 
+    // reCAPTCHA v3 (invisible). Deja "" para desactivarlo sin tocar más código.
+    const RECAPTCHA_SITE_KEY = '6Leiv0IuAAAAAK3gOibJOuRQuMSrb6mgOYb7pDDr';
+
     // Envío por AJAX a contacto.php (PHP del hosting). Sin recargar la página.
     if (form) {
       form.addEventListener('submit', function(e) {
@@ -121,27 +124,40 @@
         if (submitBtn) { submitBtn.disabled = true; }
         showMsg('Enviando…', true);
 
-        fetch(form.getAttribute('action'), {
-          method: 'POST',
-          headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
-          body: new FormData(form)
-        })
-        .then(function(r) { return r.json(); })
-        .then(function(res) {
-          if (res.ok) {
-            showMsg(res.mensaje || 'Gracias, recibimos tu solicitud.', true);
-            form.reset();
-            track('envio_formulario', { metodo: 'formulario' });
-          } else {
-            showMsg(res.mensaje || 'No pudimos enviar el correo. Intenta por WhatsApp o llámanos.', false);
-          }
-        })
-        .catch(function() {
-          showMsg('Hubo un problema de conexión. Intenta por WhatsApp o llámanos.', false);
-        })
-        .finally(function() {
-          if (submitBtn) { submitBtn.disabled = false; }
-        });
+        const enviar = function(token) {
+          const formData = new FormData(form);
+          if (token) formData.set('g-recaptcha-response', token);
+
+          fetch(form.getAttribute('action'), {
+            method: 'POST',
+            headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+            body: formData
+          })
+          .then(function(r) { return r.json(); })
+          .then(function(res) {
+            if (res.ok) {
+              showMsg(res.mensaje || 'Gracias, recibimos tu solicitud.', true);
+              form.reset();
+              track('envio_formulario', { metodo: 'formulario' });
+            } else {
+              showMsg(res.mensaje || 'No pudimos enviar el correo. Intenta por WhatsApp o llámanos.', false);
+            }
+          })
+          .catch(function() {
+            showMsg('Hubo un problema de conexión. Intenta por WhatsApp o llámanos.', false);
+          })
+          .finally(function() {
+            if (submitBtn) { submitBtn.disabled = false; }
+          });
+        };
+
+        if (window.grecaptcha && RECAPTCHA_SITE_KEY && RECAPTCHA_SITE_KEY !== 'TU_SITE_KEY') {
+          grecaptcha.ready(function() {
+            grecaptcha.execute(RECAPTCHA_SITE_KEY, { action: 'contacto' }).then(enviar).catch(function() { enviar(null); });
+          });
+        } else {
+          enviar(null);
+        }
       });
     }
 
@@ -159,7 +175,7 @@
           'Proyecto: ' + encodeURIComponent(data.mensaje);
         track('envio_formulario', { metodo: 'whatsapp' });
         track('contacto_whatsapp', { metodo: 'whatsapp_formulario' });
-        window.open('https://wa.me/56994966531?text=' + texto, '_blank', 'noopener');
+        window.open('https://wa.me/56966178569?text=' + texto, '_blank', 'noopener');
       });
     }
 

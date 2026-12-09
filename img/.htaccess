@@ -1,0 +1,9 @@
+# Esta carpeta solo debe contener imágenes. Si un atacante logra subir un
+# archivo .php/.phtml/.php5 disfrazado de imagen, esto evita que se ejecute.
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+<FilesMatch "\.(php|phtml|php3|php4|php5|php7|phar|pl|py|jsp|asp|cgi|sh)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes -ExecCGI

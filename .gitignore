@@ -1,0 +1,41 @@
+# Credenciales SMTP (NUNCA subir)
+config.php
+
+# Sistema
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+# Archivos fuente de diseño (no deben publicarse)
+*.psd
+*.ai
+*.rar
+*.zip
+
+# Imágenes originales pesadas (usar versiones WebP optimizadas)
+img/navbar-bg.jpg
+img/wetransfer-*
+
+# Archivos pesados y de diseño movidos fuera de img/
+fotos_depsa/
+
+# Configuración local de Claude Code (no es parte del sitio)
+.claude/
+
+# Notas internas de trabajo (no se publican en el sitio)
+docs-internos/
+
+# Scripts de diagnóstico puntuales (no son parte del sitio)
+test1.php
+test2.php
+
+# Log de errores descargado del hosting (no se versiona)
+error_log
+
+# Exportaciones PNG del logo para usos externos (perfil de Google, etc.)
+# — no están referenciadas por el sitio, solo el SVG original se usa.
+img/logo.png
+img/logo-navbar.png
+img/logo-watermark.png
+img/google-profile-favicon.png
+img/google-profile-icon-e.png
