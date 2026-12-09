@@ -53,9 +53,10 @@
     document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
     // ---- Medición de conversiones (GA4) ----
-    // Helper: dispara un evento solo si gtag está cargado
+    // Helper: empuja un evento al dataLayer para que GTM lo capture
     function track(eventName, params) {
-      if (typeof gtag === 'function') gtag('event', eventName, params || {});
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({ event: eventName }, params || {}));
     }
 
     // Clics en teléfono → conversión "llamada"
