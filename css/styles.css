@@ -562,8 +562,9 @@
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .contact-card-icon svg { color: var(--orange); }
+    .contact-card-body { min-width: 0; flex: 1; }
     .contact-card-label { font-size: .75rem; color: var(--gray); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
-    .contact-card-value { font-size: .98rem; font-weight: 600; color: var(--dark); margin-top: 2px; }
+    .contact-card-value { font-size: .98rem; font-weight: 600; color: var(--dark); margin-top: 2px; overflow-wrap: break-word; word-break: break-word; }
     .contact-card-value a { color: var(--dark); }
     .contact-card-value a:hover { color: var(--orange); }
 
