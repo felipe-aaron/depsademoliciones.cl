@@ -53,8 +53,7 @@
     document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
     // ---- Medición de conversiones (GA4 vía GTM) ----
-    // Empuja un evento al dataLayer. Los eventos se envían siempre; GTM/GA4 solo
-    // registran si hay consentimiento (Consent Mode, ver js/consent.js).
+    // Empuja un evento al dataLayer para que GTM lo capture (disparadores en GTM).
     function track(eventName, params) {
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push(Object.assign({ event: eventName, page_location: window.location.href }, params || {}));

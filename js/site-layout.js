@@ -132,7 +132,7 @@ class SiteFooter extends HTMLElement {
               </ul>
             </div>
           </div>
-          <div class="footer-bottom"><span>© <span id="footerYear"></span> DEPSA Demoliciones. Todos los derechos reservados.</span><span class="footer-legal"><a href="${base}privacidad.html">Política de privacidad</a><button type="button" data-consent-open>Configurar cookies</button></span></div>
+          <div class="footer-bottom"><span>© <span id="footerYear"></span> DEPSA Demoliciones. Todos los derechos reservados.</span></div>
         </div>
       </footer>
 
