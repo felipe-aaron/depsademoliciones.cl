@@ -983,3 +983,14 @@
 .field-error { color: #B91C1C; font-size: .82rem; font-weight: 600; }
 #contacto { scroll-margin-top: 120px; }
 #formMsg { scroll-margin-top: 120px; }
+
+/* Bloque CONTACTO: encabezado centrado a todo el ancho; tarjetas y formulario en dos columnas debajo */
+.contact { padding-top: 72px; }
+.contact-head { grid-column: 1 / -1; text-align: center; max-width: 640px; margin: 0 auto; }
+.contact-head .section-title { color: var(--dark); }
+.contact-head .section-title br { display: none; }
+.contact-head .section-lead { color: var(--gray); margin-left: auto; margin-right: auto; }
+.contact-cards { margin-top: 0; }
+@media (max-width: 768px) {
+  .contact-head .section-title br { display: inline; }
+}
