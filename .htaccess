@@ -68,6 +68,8 @@ RedirectMatch 404 ^/fotos_depsa(/|$)
 # ==========================================================
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Servidor directo (LiteSpeed, sin Cloudflare ni proxy): %{HTTPS} es fiable y evita saltos dobles
+  RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} !^www\.depsademoliciones\.cl$ [NC]
   RewriteRule ^ https://www.depsademoliciones.cl%{REQUEST_URI} [L,R=301]
   RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
