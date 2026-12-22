@@ -902,7 +902,10 @@
       .trust-bar .container { justify-content: flex-start; }
       .services-header { flex-direction: column; align-items: flex-start; }
       .form-row { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; text-align: center; justify-items: center; }
+      .footer-logo { justify-content: center; }
+      .footer-brand p { margin-left: auto; margin-right: auto; }
+      .footer-col ul { align-items: center; }
       .footer-bottom { flex-direction: column; text-align: center; }
       .float-cta { bottom: 84px; right: 20px; }
     }
@@ -915,3 +918,68 @@
       .about-badge strong { font-size: 1.6rem; }
       .contact-form-wrap { padding: 24px 20px; }
     }
+
+/* =====================================================
+   AJUSTES MOBILE / RESPONSIVE (revisión crítico + UX)
+===================================================== */
+:root { --orange-text: #8A6200; } /* amarillo oscurecido: texto sobre fondos claros (≥4,5:1) */
+
+/* Texto amarillo sobre fondo claro → tono con contraste suficiente */
+.section-tag { color: var(--orange-text); }
+.section-title span { color: var(--orange-text); }
+.service-tag { color: var(--orange-text); font-size: .85rem; display: inline-flex; align-items: center; min-height: 44px; }
+/* En secciones oscuras se mantiene el amarillo de marca */
+.structures .section-title span,
+.page-hero .section-title span,
+.hero .section-title span,
+.footer .section-title span { color: var(--orange); }
+
+/* Enlaces del pie y migas: objetivo táctil más cómodo */
+.footer-col ul li a { display: inline-block; padding: 6px 0; color: rgba(255,255,255,.72); }
+.breadcrumb a { display: inline-block; padding: 8px 0; }
+.footer-bottom a { display: inline-block; padding: 8px 2px; }
+
+@media (max-width: 768px) {
+  /* Campos a 16px: evita el zoom automático de iOS al enfocar */
+  .form-group input,
+  .form-group textarea,
+  .form-group select { font-size: 16px; min-height: 48px; }
+  .form-group textarea { min-height: 120px; }
+
+  /* Cabecera compacta: logo a la izquierda, menú a la derecha */
+  .navbar .container { flex-direction: row; justify-content: space-between; align-items: center; padding: 6px 16px; }
+  .nav-logo img { height: 48px !important; width: auto !important; max-width: 60vw !important; }
+  .nav-toggle { position: static; transform: none; width: 48px; height: 48px; align-items: center; justify-content: center;
+    border: 1.5px solid rgba(255,255,255,.25); border-radius: 10px; background: rgba(255,255,255,.06); }
+  .nav-toggle img { width: 28px; height: 28px; }
+
+  /* Menú móvil: enlaces grandes y legibles */
+  .nav-mobile { padding: 8px 16px 20px; }
+  .nav-mobile a { min-height: 48px; display: flex; align-items: center; font-size: 1rem; color: rgba(255,255,255,.92); }
+  .nav-mobile .nav-sub { padding-left: 32px; font-size: .92rem; color: rgba(255,255,255,.75); }
+
+  /* Botón flotante: más abajo y sin tapar el pie */
+  .float-cta { bottom: 16px; right: 16px; }
+  .footer { padding-bottom: 88px; }
+  body.lb-open .float-cta { display: none; }
+}
+
+/* Correo y datos de contacto no se parten a mitad de palabra */
+.contact-card-value { overflow-wrap: anywhere; word-break: normal; font-size: .95rem; }
+
+/* Lightbox: botones táctiles de 44px y fondo más opaco */
+.lightbox-backdrop { background: rgba(0,0,0,.95); }
+@media (max-width: 480px) {
+  .lightbox-close { width: 44px; height: 44px; top: 10px; right: 10px; }
+  .lightbox-nav { top: auto; bottom: 14px; transform: none; }
+  .lightbox-prev { left: 14px; } .lightbox-next { right: 14px; }
+  .lightbox-stage { padding-bottom: 64px; }
+  .lightbox-img { max-height: 58vh; }
+}
+
+/* Campos con error (validación por campo) */
+.form-group input[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"] { border-color: #B91C1C; box-shadow: 0 0 0 3px rgba(185,28,28,.15); }
+.field-error { color: #B91C1C; font-size: .82rem; font-weight: 600; }
+#contacto { scroll-margin-top: 120px; }
+#formMsg { scroll-margin-top: 120px; }

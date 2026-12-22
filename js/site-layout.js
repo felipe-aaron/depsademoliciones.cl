@@ -40,13 +40,13 @@ class SiteNavbar extends HTMLElement {
     const base = this.getAttribute('base') || '';
     const home = this.hasAttribute('home');
     const active = this.getAttribute('active') || '';
-    const sec = (id) => home ? `#${id}` : `${base}index.html#${id}`;
+    const sec = (id) => home ? `#${id}` : `/#${id}`;
     const cls = (name) => active === name ? ' class="active"' : '';
 
     this.innerHTML = `
       <nav class="navbar" role="navigation" aria-label="Navegación principal">
         <div class="container">
-          <a href="${home ? '#inicio' : base + 'index.html'}" class="nav-logo" aria-label="DEPSA Demoliciones - Inicio">
+          <a href="${home ? '#inicio' : '/'}" class="nav-logo" aria-label="DEPSA Demoliciones - Inicio">
             <img src="${base}img/logo-navbar.svg" width="221" height="95" alt="DEPSA Demoliciones - empresa de demoliciones en Santiago" style="height:95px;width:auto;max-width:260px;object-fit:contain" />
           </a>
 
@@ -79,6 +79,7 @@ class SiteNavbar extends HTMLElement {
         <div class="nav-mobile" id="navMobile" role="menu">
           <a href="${sec('inicio')}" role="menuitem">Inicio</a>
           <a href="${sec('servicios')}" role="menuitem">Servicios</a>
+          <a href="${base}servicios/demolicion-de-edificios.html" role="menuitem" class="nav-sub">Demolición a pequeña y gran escala</a><a href="${base}servicios/demolicion-de-galpones.html" role="menuitem" class="nav-sub">Galpones y bodegas</a><a href="${base}servicios/movimientos-de-tierra.html" role="menuitem" class="nav-sub">Movimientos de tierra</a><a href="${base}servicios/retiro-de-asbesto.html" role="menuitem" class="nav-sub">Retiro de asbesto</a><a href="${base}servicios/retiro-de-escombros.html" role="menuitem" class="nav-sub">Retiro de escombros</a>
           <a href="${sec('nosotros')}" role="menuitem">Nosotros</a>
           <a href="${home ? '#proyectos' : base + 'galeria.html'}" role="menuitem">Proyectos</a>
           <a href="${sec('contacto')}" role="menuitem">Contacto</a>
@@ -107,10 +108,10 @@ class SiteFooter extends HTMLElement {
             <div class="footer-col">
               <h4>Empresa</h4>
               <ul>
-                <li><a href="${base}index.html#inicio">Inicio</a></li>
-                <li><a href="${base}index.html#nosotros">Nosotros</a></li>
+                <li><a href="/#inicio">Inicio</a></li>
+                <li><a href="/#nosotros">Nosotros</a></li>
                 <li><a href="${base}galeria.html">Proyectos</a></li>
-                <li><a href="${base}index.html#contacto">Contacto</a></li>
+                <li><a href="/#contacto">Contacto</a></li>
               </ul>
             </div>
 

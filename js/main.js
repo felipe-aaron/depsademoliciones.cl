@@ -7,20 +7,23 @@
     const iconMenu = document.getElementById('iconMenu');
     const iconClose = document.getElementById('iconClose');
 
-    toggle.addEventListener('click', () => {
-      const isOpen = mobileMenu.classList.toggle('open');
+    function setMenu(isOpen) {
+      mobileMenu.classList.toggle('open', isOpen);
       toggle.setAttribute('aria-expanded', isOpen);
+      toggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
       iconMenu.style.display = isOpen ? 'none' : 'block';
       iconClose.style.display = isOpen ? 'block' : 'none';
+    }
+    toggle.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
+    // Escape cierra el menú móvil y devuelve el foco al botón
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) { setMenu(false); toggle.focus(); }
     });
 
     // Close mobile menu on link click
     mobileMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
-        mobileMenu.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-        iconMenu.style.display = 'block';
-        iconClose.style.display = 'none';
+        setMenu(false);
       });
     });
 
@@ -90,23 +93,54 @@
       formMsg.className = 'form-msg show ' + (ok ? 'ok' : 'err');
     }
 
-    // Valida los campos obligatorios; devuelve {ok, nombre, telefono, email, mensaje}
-    function readForm() {
-      const nombre = document.getElementById('nombre').value.trim();
-      const telefono = document.getElementById('telefono').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const mensaje = document.getElementById('mensaje').value.trim();
+    // Marca/limpia el error de un campo (texto bajo el campo + aria-invalid)
+    function setFieldError(input, texto) {
+      const grupo = input.closest('.form-group') || input.parentElement;
+      let msg = grupo.querySelector('.field-error');
+      if (texto) {
+        input.setAttribute('aria-invalid', 'true');
+        if (!msg) {
+          msg = document.createElement('span');
+          msg.className = 'field-error';
+          msg.id = input.id + '-error';
+          grupo.appendChild(msg);
+        }
+        msg.textContent = texto;
+        input.setAttribute('aria-describedby', msg.id);
+      } else {
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+        if (msg) msg.remove();
+      }
+    }
 
-      if (!nombre || !telefono || !email || !mensaje) {
-        showMsg('Por favor completa todos los campos obligatorios (*) antes de enviar.', false);
+    // Valida los campos obligatorios por campo; devuelve {ok, nombre, telefono, email, mensaje}
+    function readForm() {
+      const campos = {
+        nombre: document.getElementById('nombre'),
+        telefono: document.getElementById('telefono'),
+        email: document.getElementById('email'),
+        mensaje: document.getElementById('mensaje')
+      };
+      const v = {};
+      Object.keys(campos).forEach(k => { v[k] = campos[k].value.trim(); });
+
+      const errores = {};
+      if (!v.nombre) errores.nombre = 'Escribe tu nombre.';
+      if (!v.telefono) errores.telefono = 'Escribe tu teléfono.';
+      else if (!/^\+?[0-9][0-9 ()-]{7,17}$/.test(v.telefono)) errores.telefono = 'Revisa el teléfono: solo números, por ejemplo +56 9 1234 5678.';
+      if (!v.email) errores.email = 'Escribe tu correo.';
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) errores.email = 'Ingresa un correo válido, por ejemplo nombre@correo.cl.';
+      if (!v.mensaje) errores.mensaje = 'Cuéntanos brevemente el trabajo que necesitas.';
+
+      Object.keys(campos).forEach(k => setFieldError(campos[k], errores[k] || ''));
+      const primero = Object.keys(campos).find(k => errores[k]);
+      if (primero) {
+        showMsg('Revisa los campos marcados antes de enviar.', false);
+        campos[primero].focus();
         return { ok: false };
       }
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailPattern.test(email)) {
-        showMsg('Por favor ingresa un correo electrónico válido.', false);
-        return { ok: false };
-      }
-      return { ok: true, nombre, telefono, email, mensaje };
+      return { ok: true, nombre: v.nombre, telefono: v.telefono, email: v.email, mensaje: v.mensaje };
     }
 
     // Si volvemos de un POST sin JS (contacto.php redirige con ?enviado / ?error)
@@ -209,11 +243,13 @@
         lightbox.classList.add('open');
         lightbox.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+        document.body.classList.add('lb-open');
       }
       function closeLightbox() {
         lightbox.classList.remove('open');
         lightbox.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
+        document.body.classList.remove('lb-open');
       }
 
       // Si la foto aún no existe, muestra el placeholder en vez de imagen rota

@@ -60,3 +60,34 @@ RedirectMatch 404 ^/fotos_depsa(/|$)
 <IfModule mod_mime.c>
   AddType image/svg+xml .svg
 </IfModule>
+
+# ==========================================================
+# URL canónica: https + www, y la portada sin /index.html
+# (probar en el hosting antes de dar por bueno; no se puede
+# validar en el servidor local, que no es Apache)
+# ==========================================================
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} !^www\.depsademoliciones\.cl$ [NC]
+  RewriteRule ^ https://www.depsademoliciones.cl%{REQUEST_URI} [L,R=301]
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ https://www.depsademoliciones.cl/ [L,R=301]
+</IfModule>
+
+# ==========================================================
+# Rendimiento: compresión y caché del navegador (1 semana: si cambias una
+# foto con el mismo nombre, tarda hasta una semana en verse; usa nombre nuevo)
+# ==========================================================
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 week"
+  ExpiresByType image/jpeg "access plus 1 week"
+  ExpiresByType image/png "access plus 1 week"
+  ExpiresByType image/svg+xml "access plus 1 week"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
