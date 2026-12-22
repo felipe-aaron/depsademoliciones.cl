@@ -52,25 +52,31 @@
 
     document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
-    // ---- Medición de conversiones (GA4) ----
-    // Helper: empuja un evento al dataLayer para que GTM lo capture
+    // ---- Medición de conversiones (GA4 vía GTM) ----
+    // Empuja un evento al dataLayer. Los eventos se envían siempre; GTM/GA4 solo
+    // registran si hay consentimiento (Consent Mode, ver js/consent.js).
     function track(eventName, params) {
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push(Object.assign({ event: eventName }, params || {}));
+      window.dataLayer.push(Object.assign({ event: eventName, page_location: window.location.href }, params || {}));
     }
 
-    // Clics en teléfono → conversión "llamada"
-    document.querySelectorAll('a[href^="tel:"]').forEach(link => {
-      link.addEventListener('click', () => {
-        track('contacto_llamada', { metodo: 'telefono', destino: link.getAttribute('href') });
-      });
-    });
+    // Texto legible del enlace (para el parámetro link_text)
+    function textoEnlace(link) {
+      return (link.getAttribute('aria-label') || link.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100);
+    }
 
-    // Clics en WhatsApp → conversión "whatsapp"
-    document.querySelectorAll('a[data-wa="true"]').forEach(link => {
-      link.addEventListener('click', () => {
-        track('contacto_whatsapp', { metodo: 'whatsapp' });
-      });
+    // Delegación de eventos: cubre también los enlaces que inyecta site-layout.js
+    document.addEventListener('click', function(e) {
+      const link = e.target.closest ? e.target.closest('a[href]') : null;
+      if (!link) return;
+      const href = link.getAttribute('href') || '';
+      if (/^tel:/i.test(href)) {
+        track('phone_click', { link_text: textoEnlace(link) });
+      } else if (/^mailto:/i.test(href)) {
+        track('email_click', { link_text: textoEnlace(link) });
+      } else if (/^https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//i.test(href) || link.getAttribute('data-wa') === 'true') {
+        track('whatsapp_click', { link_text: textoEnlace(link) });
+      }
     });
 
     // ---- Formulario de contacto ----
@@ -139,7 +145,7 @@
             if (res.ok) {
               showMsg(res.mensaje || 'Gracias, recibimos tu solicitud.', true);
               form.reset();
-              track('envio_formulario', { metodo: 'formulario' });
+              track('generate_lead', { form_id: 'contactForm', link_text: 'formulario_contacto' });
             } else {
               showMsg(res.mensaje || 'No pudimos enviar el correo. Intenta por WhatsApp o llámanos.', false);
             }
@@ -174,8 +180,7 @@
           'Teléfono: ' + encodeURIComponent(data.telefono) + '%0A' +
           'Email: ' + encodeURIComponent(data.email) + '%0A' +
           'Proyecto: ' + encodeURIComponent(data.mensaje);
-        track('envio_formulario', { metodo: 'whatsapp' });
-        track('contacto_whatsapp', { metodo: 'whatsapp_formulario' });
+        track('whatsapp_click', { link_text: 'formulario_enviar_por_whatsapp' });
         window.open('https://wa.me/56966178569?text=' + texto, '_blank', 'noopener');
       });
     }
