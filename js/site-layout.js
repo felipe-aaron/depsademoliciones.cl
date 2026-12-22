@@ -132,7 +132,7 @@ class SiteFooter extends HTMLElement {
               </ul>
             </div>
           </div>
-          <div class="footer-bottom"><span>© <span id="footerYear"></span> DEPSA Demoliciones. Todos los derechos reservados.</span> <a href="https://horion.cl/?ref=depsa" rel="noopener">Hecho con amor por Horion &lt;3</a></div>
+          <div class="footer-bottom"><span>© <span id="footerYear"></span> DEPSA Demoliciones. Todos los derechos reservados.</span><span>Hecho con amor por <a href="https://horion.cl/?ref=depsa" rel="noopener" style="color:inherit;text-decoration:underline">Horion</a> <span aria-hidden="true">&#9829;</span></span></div>
         </div>
       </footer>
 
