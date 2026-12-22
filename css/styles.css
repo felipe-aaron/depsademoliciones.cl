@@ -922,20 +922,11 @@
 /* =====================================================
    AJUSTES MOBILE / RESPONSIVE (revisión crítico + UX)
 ===================================================== */
-:root { --orange-text: #8A6200; } /* amarillo oscurecido: texto sobre fondos claros (≥4,5:1) */
-
-/* Texto amarillo sobre fondo claro → tono con contraste suficiente */
-.section-tag { color: var(--orange-text); }
-.section-title span { color: var(--orange-text); }
-.service-tag { color: var(--orange-text); font-size: .85rem; display: inline-flex; align-items: center; min-height: 44px; }
-/* En secciones oscuras se mantiene el amarillo de marca */
-.structures .section-title span,
-.page-hero .section-title span,
-.hero .section-title span,
-.footer .section-title span { color: var(--orange); }
+/* Colores de marca originales (títulos y etiquetas amarillos): no se modifican. */
+.service-tag { font-size: .85rem; display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Enlaces del pie y migas: objetivo táctil más cómodo */
-.footer-col ul li a { display: inline-block; padding: 6px 0; color: rgba(255,255,255,.72); }
+.footer-col ul li a { display: inline-block; padding: 6px 0; }
 .breadcrumb a { display: inline-block; padding: 8px 0; }
 .footer-bottom a { display: inline-block; padding: 8px 2px; }
 
@@ -955,8 +946,8 @@
 
   /* Menú móvil: enlaces grandes y legibles */
   .nav-mobile { padding: 8px 16px 20px; }
-  .nav-mobile a { min-height: 48px; display: flex; align-items: center; font-size: 1rem; color: rgba(255,255,255,.92); }
-  .nav-mobile .nav-sub { padding-left: 32px; font-size: .92rem; color: rgba(255,255,255,.75); }
+  .nav-mobile a { min-height: 48px; display: flex; align-items: center; font-size: 1rem; }
+  .nav-mobile .nav-sub { padding-left: 32px; font-size: .92rem; }
 
   /* Botón flotante: más abajo y sin tapar el pie */
   .float-cta { bottom: 16px; right: 16px; }
