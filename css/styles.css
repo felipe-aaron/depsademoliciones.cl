@@ -994,3 +994,7 @@
 @media (max-width: 768px) {
   .contact-head .section-title br { display: inline; }
 }
+
+/* Foto real en páginas de servicio (SEO de imágenes) */
+.prose-fig{margin:0 0 24px}
+.prose-fig img{display:block;width:100%;height:auto;border-radius:10px}
